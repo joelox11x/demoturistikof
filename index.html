@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paquetes de Viaje — Turistik Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --amber:#E8A838;--amber-dark:#C4831A;--amber-light:#FDF5E6;--amber-mid:#D4952A;
+  --navy:#1A1F36;--navy-light:#2D3455;--navy-deep:#10142A;
+  --teal:#2AB5A8;--white:#FFFFFF;--offwhite:#FAF9F6;
+  --text:#1A1F36;--muted:#7A7F99;--border:rgba(232,168,56,0.15);
+  --shadow-sm:0 4px 24px rgba(26,31,54,0.07);
+  --shadow-md:0 12px 48px rgba(26,31,54,0.13);
+  --shadow-lg:0 24px 80px rgba(26,31,54,0.18);
+  --r:4px;--r-lg:10px;--r-xl:18px;--r-2xl:24px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;line-height:1.6;}
+img{display:block;max-width:100%;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--offwhite);}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:3px;}
+
+/* ======= NAV ======= */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;
+  background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s,background .3s;
+}
+nav.scrolled{box-shadow:var(--shadow-sm);background:rgba(255,255,255,0.99);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;}
+.nav-logo img{height:50px;width:auto;object-fit:contain;}
+.nav-logo-fallback{display:none;align-items:center;gap:8px;}
+.nav-logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--amber),var(--amber-dark));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 14px rgba(232,168,56,0.35);}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.15;}
+.nav-logo-text span:first-child{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--navy);}
+.nav-logo-text span:last-child{font-size:0.56rem;color:var(--muted);letter-spacing:0.18em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:.15rem;list-style:none;}
+.nav-links a,.nav-links button{
+  display:flex;align-items:center;gap:4px;padding:8px 12px;
+  font-size:0.82rem;font-weight:500;color:var(--text);
+  text-decoration:none;border:none;background:none;
+  border-radius:var(--r);cursor:pointer;
+  transition:background .2s,color .2s;white-space:nowrap;font-family:'DM Sans',sans-serif;
+}
+.nav-links a:hover,.nav-links button:hover,.nav-links a.active,.nav-links button.active{background:var(--amber-light);color:var(--amber-dark);}
+.nav-cta{
+  background:var(--amber)!important;color:var(--navy)!important;
+  padding:10px 18px!important;border-radius:var(--r-lg)!important;
+  font-weight:700!important;box-shadow:0 4px 16px rgba(232,168,56,0.35)!important;
+  transition:background .2s,transform .15s,box-shadow .2s!important;
+}
+.nav-cta:hover{background:var(--amber-mid)!important;transform:translateY(-1px)!important;}
+.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;background:none;border:none;cursor:pointer;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav{
+  position:fixed;top:72px;left:0;right:0;bottom:0;z-index:999;
+  background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;padding:2rem 6%;gap:.3rem;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);overflow-y:auto;
+}
+.mobile-nav.open{transform:translateX(0);}
+.mobile-nav a,.mobile-nav button{
+  display:block;padding:14px 0;font-size:1rem;font-weight:500;
+  color:var(--text);text-decoration:none;border:none;background:none;
+  border-bottom:1px solid rgba(232,168,56,.1);text-align:left;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:color .2s,padding-left .2s;
+}
+.mobile-nav a:hover,.mobile-nav button:hover{color:var(--amber-dark);padding-left:8px;}
+.mobile-nav .mob-cta{
+  margin-top:1.5rem;background:var(--amber);color:var(--navy)!important;
+  padding:14px 24px!important;border-radius:var(--r-lg);
+  font-weight:700!important;text-align:center!important;
+  box-shadow:0 6px 20px rgba(232,168,56,.3);
+}
+
+/* ======= PAGE SYSTEM ======= */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ======= HERO SLIDER ======= */
+.cat-hero{
+  min-height:62vh;display:flex;align-items:center;justify-content:center;
+  padding-top:72px;position:relative;overflow:hidden;
+  background:var(--navy-deep);
+  transition:background 1.2s ease;
+}
+
+.cat-hero-slider{position:absolute;inset:0;z-index:0;}
+.slider-slide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;
+  transition:opacity 1.2s cubic-bezier(.4,0,.2,1);
+}
+.slider-slide.active{opacity:1;}
+
+.slide-cancun::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,150,136,0.72) 0%,rgba(0,200,180,0.45) 35%,rgba(232,168,56,0.40) 65%,rgba(10,14,40,0.75) 100%);
+}
+.slide-mazatlan::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,87,34,0.68) 0%,rgba(255,152,0,0.55) 40%,rgba(255,193,7,0.38) 65%,rgba(10,14,40,0.72) 100%);
+}
+.slide-vallarta::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(156,39,176,0.62) 0%,rgba(233,30,99,0.50) 40%,rgba(255,152,0,0.38) 65%,rgba(10,14,40,0.72) 100%);
+}
+.slide-guadalajara::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(183,28,28,0.68) 0%,rgba(230,81,0,0.52) 40%,rgba(232,168,56,0.40) 65%,rgba(10,14,40,0.72) 100%);
+}
+.slide-europa::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(13,71,161,0.68) 0%,rgba(21,101,192,0.52) 40%,rgba(100,181,246,0.38) 65%,rgba(10,14,40,0.72) 100%);
+}
+.slide-brasil::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(27,94,32,0.68) 0%,rgba(56,142,60,0.52) 40%,rgba(255,235,59,0.45) 65%,rgba(10,14,40,0.72) 100%);
+}
+.slide-colombia::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(245,127,23,0.68) 0%,rgba(255,193,7,0.52) 40%,rgba(27,94,32,0.45) 65%,rgba(10,14,40,0.72) 100%);
+}
+.slide-japon::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(183,28,28,0.68) 0%,rgba(239,83,80,0.52) 40%,rgba(252,228,236,0.38) 65%,rgba(10,14,40,0.72) 100%);
+}
+
+.slider-dots{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:3;
+}
+.slider-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,.35);border:1.5px solid rgba(255,255,255,.45);
+  cursor:pointer;transition:all .35s;
+}
+.slider-dot.active{background:var(--amber);border-color:var(--amber);width:22px;border-radius:4px;}
+.slider-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:white;font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  z-index:3;transition:background .2s,transform .2s;backdrop-filter:blur(6px);
+}
+.slider-arrow:hover{background:rgba(232,168,56,.5);transform:translateY(-50%) scale(1.08);}
+.slider-arrow-prev{left:22px;}
+.slider-arrow-next{right:22px;}
+
+/* Slide destination label — bajado 15px: de bottom:72px a bottom:57px */
+.slide-label{
+  position:absolute;bottom:57px;left:50%;transform:translateX(-50%);
+  z-index:3;
+  background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:100px;padding:6px 18px;
+  font-size:.72rem;font-weight:600;color:rgba(255,255,255,.9);
+  letter-spacing:.12em;text-transform:uppercase;
+  white-space:nowrap;
+  opacity:0;animation:none;
+  transition:opacity .5s ease .3s;
+}
+.slider-slide.active .slide-label{opacity:1;}
+
+.cat-hero-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;}
+.particle{position:absolute;width:3px;height:3px;background:rgba(232,168,56,.5);border-radius:50%;animation:float-p linear infinite;}
+@keyframes float-p{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(-10vh) rotate(720deg);opacity:0;}}
+
+.cat-hero-content{position:relative;z-index:2;text-align:center;padding:60px 6% 80px;}
+.cat-hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(232,168,56,.18);border:1px solid rgba(232,168,56,.45);
+  border-radius:100px;padding:7px 18px;margin-bottom:1.5rem;
+}
+.cat-hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse-dot 2s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+.cat-hero-badge span{font-size:.68rem;font-weight:600;color:#ffffff;letter-spacing:.15em;text-transform:uppercase;}
+.cat-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4.5rem);font-weight:700;line-height:1.08;color:var(--white);margin-bottom:.8rem;}
+.cat-hero h1 em{font-style:italic;color:#ffffff;background:none;-webkit-text-fill-color:#ffffff;}
+.cat-hero p{font-size:.92rem;font-weight:300;color:rgba(255,255,255,.78);max-width:520px;margin:0 auto 2.8rem;line-height:1.85;}
+
+/* ======= FILTER BAR ======= */
+.filter-bar{
+  background:var(--white);
+  border-bottom:2px solid #EEE8D8;
+  padding:0;
+  position:sticky;top:72px;z-index:100;
+  box-shadow:0 4px 20px rgba(26,31,54,.06);
+}
+.filter-bar-inner{
+  display:flex;
+  align-items:center;
+  position:relative;
+}
+
+/* Flechas siempre visibles, se ocultan con JS cuando no es necesario */
+.filter-arrow-btn{
+  display:flex;
+  width:40px;
+  min-width:40px;
+  height:100%;
+  min-height:72px;
+  align-items:center;
+  justify-content:center;
+  background:var(--white);
+  border:none;
+  cursor:pointer;
+  font-size:.9rem;
+  color:var(--muted);
+  transition:color .2s,background .2s,opacity .2s;
+  flex-shrink:0;
+  z-index:2;
+}
+.filter-arrow-btn:hover{color:var(--amber-dark);background:var(--amber-light);}
+.filter-arrow-btn.left{
+  border-right:1px solid #EEE8D8;
+  box-shadow:4px 0 12px rgba(255,255,255,.9);
+}
+.filter-arrow-btn.right{
+  border-left:1px solid #EEE8D8;
+  box-shadow:-4px 0 12px rgba(255,255,255,.9);
+}
+.filter-arrow-btn.hidden-arrow{
+  opacity:0;
+  pointer-events:none;
+}
+
+/* En desktop solo mostrarlas si el contenido desborda */
+@media(min-width:1101px){
+  .filter-arrow-btn{display:none;}
+  .filter-arrow-btn.force-show{display:flex;}
+}
+
+.filter-track-wrap{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:0 6%;
+  flex:1;
+  scroll-behavior:smooth;
+}
+.filter-track-wrap::-webkit-scrollbar{display:none;}
+@media(max-width:1100px){
+  .filter-track-wrap{padding:0 2%;}
+}
+.filter-inner{
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  white-space:nowrap;
+  min-width:max-content;
+}
+
+.filter-btn{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:16px 22px 12px;
+  border:none;
+  border-bottom:3px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.03em;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:all .22s;
+  position:relative;
+  min-width:72px;
+}
+.filter-btn .fi-icon{
+  width:44px;height:44px;
+  border-radius:14px;
+  background:var(--offwhite);
+  border:1.5px solid #EAE4D4;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  transition:all .22s;
+}
+.filter-btn .fi-label{
+  font-size:.65rem;
+  font-weight:600;
+  color:var(--muted);
+  transition:color .22s;
+  line-height:1.2;
+  text-align:center;
+}
+
+.filter-btn[data-filter="paquetes"] .fi-icon{color:#E8A838;}
+.filter-btn[data-filter="hotel-vuelo"] .fi-icon{color:#2196F3;}
+.filter-btn[data-filter="tours"] .fi-icon{color:#FF5722;}
+.filter-btn[data-filter="vuelos"] .fi-icon{color:#3F51B5;}
+.filter-btn[data-filter="nacional"] .fi-icon{color:#4CAF50;}
+.filter-btn[data-filter="internacional"] .fi-icon{color:#00BCD4;}
+.filter-btn[data-filter="playas"] .fi-icon{color:#00ACC1;}
+.filter-btn[data-filter="aventura"] .fi-icon{color:#8BC34A;}
+.filter-btn[data-filter="lujo"] .fi-icon{color:#FFD700;}
+
+.filter-btn[data-filter="paquetes"]:hover .fi-icon{background:#FDF5E6;border-color:#E8A838;}
+.filter-btn[data-filter="hotel-vuelo"]:hover .fi-icon{background:#E3F2FD;border-color:#2196F3;}
+.filter-btn[data-filter="tours"]:hover .fi-icon{background:#FBE9E7;border-color:#FF5722;}
+.filter-btn[data-filter="vuelos"]:hover .fi-icon{background:#E8EAF6;border-color:#3F51B5;}
+.filter-btn[data-filter="nacional"]:hover .fi-icon{background:#E8F5E9;border-color:#4CAF50;}
+.filter-btn[data-filter="internacional"]:hover .fi-icon{background:#E0F7FA;border-color:#00BCD4;}
+.filter-btn[data-filter="playas"]:hover .fi-icon{background:#E0F7FA;border-color:#00ACC1;}
+.filter-btn[data-filter="aventura"]:hover .fi-icon{background:#F1F8E9;border-color:#8BC34A;}
+.filter-btn[data-filter="lujo"]:hover .fi-icon{background:#FFFDE7;border-color:#FFD700;}
+
+.filter-btn:hover .fi-icon{transform:translateY(-2px);}
+.filter-btn:hover .fi-label{color:var(--navy);}
+.filter-btn:hover{border-bottom-color:rgba(0,0,0,.15);}
+
+.filter-btn.active .fi-icon{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.15);}
+.filter-btn.active .fi-label{color:var(--navy);font-weight:700;}
+.filter-btn.active{border-bottom-color:var(--navy);}
+
+.filter-btn.active[data-filter="paquetes"] .fi-icon{background:#FDF5E6;border-color:#E8A838;box-shadow:0 6px 16px rgba(232,168,56,.35);}
+.filter-btn.active[data-filter="paquetes"]{border-bottom-color:#E8A838;}
+.filter-btn.active[data-filter="hotel-vuelo"] .fi-icon{background:#E3F2FD;border-color:#2196F3;box-shadow:0 6px 16px rgba(33,150,243,.3);}
+.filter-btn.active[data-filter="hotel-vuelo"]{border-bottom-color:#2196F3;}
+.filter-btn.active[data-filter="tours"] .fi-icon{background:#FBE9E7;border-color:#FF5722;box-shadow:0 6px 16px rgba(255,87,34,.3);}
+.filter-btn.active[data-filter="tours"]{border-bottom-color:#FF5722;}
+.filter-btn.active[data-filter="vuelos"] .fi-icon{background:#E8EAF6;border-color:#3F51B5;box-shadow:0 6px 16px rgba(63,81,181,.3);}
+.filter-btn.active[data-filter="vuelos"]{border-bottom-color:#3F51B5;}
+.filter-btn.active[data-filter="nacional"] .fi-icon{background:#E8F5E9;border-color:#4CAF50;box-shadow:0 6px 16px rgba(76,175,80,.3);}
+.filter-btn.active[data-filter="nacional"]{border-bottom-color:#4CAF50;}
+.filter-btn.active[data-filter="internacional"] .fi-icon{background:#E0F7FA;border-color:#00BCD4;box-shadow:0 6px 16px rgba(0,188,212,.3);}
+.filter-btn.active[data-filter="internacional"]{border-bottom-color:#00BCD4;}
+.filter-btn.active[data-filter="playas"] .fi-icon{background:#E0F7FA;border-color:#00ACC1;box-shadow:0 6px 16px rgba(0,172,193,.3);}
+.filter-btn.active[data-filter="playas"]{border-bottom-color:#00ACC1;}
+.filter-btn.active[data-filter="aventura"] .fi-icon{background:#F1F8E9;border-color:#8BC34A;box-shadow:0 6px 16px rgba(139,195,74,.3);}
+.filter-btn.active[data-filter="aventura"]{border-bottom-color:#8BC34A;}
+.filter-btn.active[data-filter="lujo"] .fi-icon{background:#FFFDE7;border-color:#FFD700;box-shadow:0 6px 16px rgba(255,215,0,.35);}
+.filter-btn.active[data-filter="lujo"]{border-bottom-color:#FFD700;}
+
+/* ======= PACKAGES ======= */
+.packages-section{padding:60px 6% 100px;}
+.packages-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.pkg-card{
+  background:var(--white);border:1px solid #EEE8D8;
+  border-radius:var(--r-2xl);overflow:hidden;
+  cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative;
+}
+.pkg-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:var(--amber);}
+.pkg-card.hidden{display:none;}
+.pkg-card-img{position:relative;height:240px;overflow:hidden;}
+.pkg-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.pkg-card:hover .pkg-card-img img{transform:scale(1.07);}
+.pkg-card-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,40,.7) 0%,transparent 60%);}
+.pkg-badge{position:absolute;top:14px;left:14px;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:100px;backdrop-filter:blur(8px);}
+.badge-popular{background:var(--amber);color:var(--navy);}
+.badge-new{background:#2AB5A8;color:var(--white);}
+.badge-sale{background:#E8523A;color:var(--white);}
+.badge-group{background:rgba(26,31,54,.85);color:var(--white);border:1px solid rgba(255,255,255,.2);}
+.badge-luxury{background:linear-gradient(135deg,#C4831A,#E8A838);color:var(--white);}
+.pkg-duration{position:absolute;top:14px;right:14px;background:rgba(10,14,40,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);color:var(--white);font-size:.68rem;font-weight:500;padding:5px 10px;border-radius:100px;}
+.pkg-country-flag{position:absolute;bottom:14px;left:14px;font-size:1.4rem;}
+.pkg-card-body{padding:1.4rem 1.5rem 1.6rem;}
+.pkg-category{font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-dark);margin-bottom:.5rem;}
+.pkg-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:.5rem;}
+.pkg-location{font-size:.78rem;color:var(--muted);margin-bottom:.9rem;display:flex;align-items:center;gap:5px;}
+.pkg-includes{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.1rem;}
+.inc-tag{font-size:.62rem;font-weight:500;color:var(--muted);background:var(--offwhite);border:1px solid #E5DEC8;padding:3px 9px;border-radius:100px;}
+.pkg-card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid #EEE8D8;}
+.pkg-price-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.pkg-price{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--navy);line-height:1;}
+.pkg-price span{font-size:.75rem;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif;}
+.pkg-stars{display:flex;gap:2px;}
+.pkg-star{width:11px;height:11px;background:var(--amber);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+.pkg-rating{font-size:.72rem;font-weight:600;color:var(--navy);margin-left:4px;}
+.pkg-card-arrow{width:36px;height:36px;border-radius:50%;background:var(--amber-light);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;}
+.pkg-card:hover .pkg-card-arrow{background:var(--amber);transform:rotate(45deg);}
+
+/* ======= CONTACT SECTION ======= */
+.contact-section{background:var(--offwhite);padding:80px 6%;margin-top:20px;}
+.contact-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.contact-info h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:700;color:var(--navy);margin-bottom:1rem;}
+.contact-info h2 em{color:var(--amber-dark);font-style:italic;}
+.contact-info p{color:var(--muted);margin-bottom:2rem;line-height:1.7;}
+.contact-details{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.contact-detail{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text);}
+.contact-detail svg{color:var(--amber);flex-shrink:0;}
+.contact-form{background:var(--white);border-radius:var(--r-2xl);padding:2rem;box-shadow:var(--shadow-md);border:1px solid #EEE8D8;}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem;}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:.9rem;border:1px solid #E0D8C4;border-radius:var(--r-lg);background:var(--white);transition:border .2s,box-shadow .2s;}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,168,56,.2);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.btn-submit{background:var(--amber);color:var(--navy);border:none;padding:14px 24px;border-radius:var(--r-lg);font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .1s;width:100%;justify-content:center;}
+.btn-submit:hover{background:var(--amber-mid);transform:translateY(-2px);}
+@media(max-width:768px){.contact-container{grid-template-columns:1fr;gap:2rem;}.contact-section{padding:60px 5%;}}
+
+/* ======= DETAIL PAGE ======= */
+.detail-hero{min-height:70vh;display:flex;align-items:flex-end;padding-top:72px;position:relative;overflow:hidden;}
+.detail-hero-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;transition:transform .1s;}
+.detail-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,40,.95) 0%,rgba(10,14,40,.55) 45%,rgba(10,14,40,.2) 100%);}
+.detail-hero-content{position:relative;z-index:2;padding:0 6% 60px;width:100%;}
+.detail-breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:500;color:rgba(255,255,255,.55);margin-bottom:1.5rem;cursor:pointer;transition:color .2s;}
+.detail-breadcrumb:hover{color:var(--amber);}
+.detail-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem;}
+.detail-badge-item{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:5px 14px;border-radius:100px;backdrop-filter:blur(8px);}
+.detail-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4.5rem);font-weight:700;line-height:1.06;color:var(--white);margin-bottom:.8rem;}
+.detail-hero h1 em{font-style:italic;color:var(--amber);}
+.detail-hero-meta{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12);}
+.detail-meta-item{display:flex;align-items:center;gap:8px;}
+.detail-meta-item svg{color:var(--amber);flex-shrink:0;}
+.detail-meta-item span{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.7);}
+.detail-meta-item strong{font-weight:600;color:var(--white);}
+
+.detail-body{display:grid;grid-template-columns:1fr 360px;gap:3rem;padding:60px 6% 100px;align-items:start;}
+.detail-sidebar{position:sticky;top:100px;}
+.detail-section{margin-bottom:2.5rem;}
+.detail-section-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:1.2rem;display:flex;align-items:center;gap:10px;}
+.detail-section-title::after{content:'';flex:1;height:1px;background:#EEE8D8;}
+
+.gallery-grid{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:220px 180px;gap:8px;border-radius:var(--r-xl);overflow:hidden;margin-bottom:2.5rem;}
+.gallery-item{position:relative;overflow:hidden;cursor:pointer;}
+.gallery-item:first-child{grid-row:1/3;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-item-overlay{position:absolute;inset:0;background:rgba(10,14,40,.25);opacity:0;transition:opacity .3s;}
+.gallery-item:hover .gallery-item-overlay{opacity:1;}
+.gallery-more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,14,40,.55);font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--white);}
+
+.itinerary-list{display:flex;flex-direction:column;gap:0;width:100%;}
+.itinerary-item{display:grid;grid-template-columns:48px 1fr;gap:0;position:relative;overflow:visible;min-width:0;width:100%;}
+.itinerary-item:not(:last-child) .itin-line{position:absolute;left:23px;top:48px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--amber),rgba(232,168,56,.15));}
+.itin-day{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--amber-dark));color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(232,168,56,.35);font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1;}
+.itin-day strong{font-size:.95rem;font-weight:700;line-height:1;}
+.itin-content{padding:0 0 2rem 1.2rem;min-width:0;overflow:visible;word-wrap:break-word;overflow-wrap:break-word;width:100%;max-width:100%;}
+.itin-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;}
+.itin-desc{font-size:.82rem;font-weight:300;color:var(--muted);line-height:1.75;white-space:normal;word-break:normal;overflow-wrap:break-word;display:block;}
+.itin-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:.6rem;}
+.itin-tag{font-size:.62rem;font-weight:500;color:var(--amber-dark);background:var(--amber-light);padding:3px 9px;border-radius:100px;}
+.itinerary-item:last-child .itin-line{display:none;}
+
+.inc-exc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:2.5rem;}
+.inc-box{background:var(--offwhite);border:1px solid #EEE8D8;border-radius:var(--r-xl);padding:1.5rem;}
+.inc-box h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.inc-box ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.inc-box li{font-size:.8rem;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.inc-icon{width:16px;height:16px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:.65rem;}
+.inc-yes{background:#D4F8E8;color:#1A7A4A;}
+.inc-no{background:#FEE2DC;color:#B83A2A;}
+
+.sidebar-card{background:var(--white);border:1.5px solid #EEE8D8;border-radius:var(--r-2xl);padding:2rem;box-shadow:var(--shadow-md);}
+.sidebar-price-label{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;}
+.sidebar-price{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:.2rem;}
+.sidebar-price span{font-size:1rem;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif;}
+.sidebar-old-price{font-size:.82rem;color:var(--muted);text-decoration:line-through;margin-bottom:1rem;}
+.sidebar-divider{height:1px;background:#EEE8D8;margin:1.2rem 0;}
+.sidebar-detail-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.4rem;}
+.sdl-item{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;}
+.sdl-label{color:var(--muted);display:flex;align-items:center;gap:6px;}
+.sdl-value{font-weight:600;color:var(--navy);}
+.btn-wa-sidebar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:var(--r-lg);background:#25D366;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;text-decoration:none;cursor:pointer;border:none;box-shadow:0 8px 24px rgba(37,211,102,.3);transition:all .25s;letter-spacing:.03em;}
+.btn-wa-sidebar:hover{background:#20B858;transform:translateY(-2px);}
+.btn-quote{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:var(--r-lg);background:var(--amber);color:var(--navy);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;text-decoration:none;cursor:pointer;border:none;box-shadow:0 8px 24px rgba(232,168,56,.3);transition:all .25s;margin-top:.75rem;}
+.btn-quote:hover{background:var(--amber-mid);transform:translateY(-2px);}
+.sidebar-note{font-size:.7rem;color:var(--muted);text-align:center;margin-top:.8rem;line-height:1.6;}
+.sidebar-features{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem;}
+.sf-item{font-size:.62rem;font-weight:500;color:var(--amber-dark);background:var(--amber-light);border:1px solid rgba(232,168,56,.2);padding:4px 10px;border-radius:100px;}
+
+.related-section{padding:60px 6% 100px;background:var(--offwhite);}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:2.5rem;}
+.related-card{background:var(--white);border:1px solid #EEE8D8;border-radius:var(--r-xl);overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;}
+.related-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--amber);}
+.related-img{height:160px;overflow:hidden;}
+.related-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.related-card:hover .related-img img{transform:scale(1.06);}
+.related-body{padding:1.1rem;}
+.related-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
+.related-price{font-size:.82rem;font-weight:600;color:var(--amber-dark);}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:var(--r-lg);font-size:.84rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .25s;font-family:'DM Sans',sans-serif;}
+.btn-amber{background:var(--amber);color:var(--navy);box-shadow:0 8px 28px rgba(232,168,56,.35);}
+.btn-amber:hover{background:var(--amber-mid);transform:translateY(-2px);}
+.btn-ghost-dark{background:rgba(255,255,255,.1);color:var(--white);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);}
+.btn-ghost-dark:hover{background:rgba(255,255,255,.18);}
+
+.eyebrow{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--amber-dark);background:var(--amber-light);padding:5px 14px;border-radius:100px;margin-bottom:1rem;}
+h2.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;line-height:1.12;color:var(--navy);margin-bottom:.5rem;}
+h2.section-title em{font-style:italic;color:var(--amber-dark);}
+
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:500;display:flex;align-items:center;gap:12px;}
+.wa-btn{width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.45);text-decoration:none;transition:transform .25s,box-shadow .25s;}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 12px 36px rgba(37,211,102,.55);}
+.wa-label{background:var(--white);border:1px solid #D4F0D4;padding:8px 14px;border-radius:100px;font-size:.76rem;font-weight:500;color:var(--text);box-shadow:var(--shadow-sm);white-space:nowrap;animation:wa-pulse 3s ease-in-out infinite;}
+@keyframes wa-pulse{0%,100%{opacity:1;}50%{opacity:.7;}}
+.btt{position:fixed;bottom:28px;left:28px;z-index:500;width:44px;height:44px;border-radius:50%;background:var(--amber);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(232,168,56,.4);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;}
+.btt.visible{opacity:1;transform:translateY(0);}
+
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-up-d1{transition-delay:.1s;}.fade-up-d2{transition-delay:.2s;}.fade-up-d3{transition-delay:.3s;}
+
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(10,14,40,.97);display:none;align-items:center;justify-content:center;padding:20px;}
+.lightbox.open{display:flex;}
+.lightbox-img{max-width:90vw;max-height:90vh;border-radius:var(--r-xl);box-shadow:var(--shadow-lg);}
+.lightbox-close{position:absolute;top:20px;right:24px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--white);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.lightbox-close:hover{background:rgba(255,255,255,.2);}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--white);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.lightbox-nav:hover{background:rgba(232,168,56,.3);}
+.lightbox-prev{left:20px;}.lightbox-next{right:20px;}
+
+/* ======= RESPONSIVE ======= */
+@media(max-width:1100px){
+  .packages-grid{grid-template-columns:repeat(2,1fr);}
+  .detail-body{grid-template-columns:1fr;}
+  .detail-sidebar{position:relative;top:0;}
+  /* Mostrar flechas del filtro en tablet */
+  .filter-arrow-btn{display:flex;}
+  .filter-track-wrap{padding:0 2%;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .packages-grid{grid-template-columns:1fr;}
+  .related-grid{grid-template-columns:1fr 1fr;}
+  .inc-exc-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:240px 160px 140px;}
+  .gallery-item:first-child{grid-row:auto;}
+  .detail-body{padding:40px 5% 80px;}
+  .detail-hero h1{font-size:2.2rem;}
+  .detail-hero-meta{gap:1rem;}
+  .wa-float{bottom:18px;right:14px;}.wa-label{display:none;}
+  .btt{bottom:18px;left:14px;}
+  .cat-hero{min-height:52vh;}
+  .cat-hero h1{font-size:2.2rem;}
+  /* Flechas filtro en móvil */
+  .filter-arrow-btn{display:flex;}
+  .filter-track-wrap{padding:0 2%;}
+  .filter-btn{padding:14px 16px 10px;min-width:64px;}
+  .filter-btn .fi-icon{width:38px;height:38px;font-size:1.05rem;border-radius:12px;}
+  .filter-btn .fi-label{font-size:.6rem;}
+  .packages-section{padding:40px 5% 60px;}
+  .slider-arrow{width:32px;height:32px;font-size:.85rem;}
+  .slider-arrow-prev{left:10px;}
+  .slider-arrow-next{right:10px;}
+  /* Badge bajado también en móvil */
+  .slide-label{font-size:.62rem;padding:5px 14px;bottom:57px;}
+}
+@media(max-width:480px){
+  nav{padding:0 4%;}
+  .related-grid{grid-template-columns:1fr;}
+  .detail-hero-content{padding:0 4% 40px;}
+  .filter-btn{padding:12px 12px 8px;min-width:58px;}
+  .filter-btn .fi-icon{width:34px;height:34px;font-size:.95rem;border-radius:10px;}
+  .filter-arrow-btn{width:34px;min-width:34px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== NAV ======== -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('catalog');window.scrollTo({top:0,behavior:'smooth'})">
+    <img src="http://arqfra-ai.com/wp-content/uploads/2026/06/Turistik-Travel_transparente.png"
+         alt="Turistik Travel"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="nav-logo-fallback">
+      <div class="nav-logo-icon"><i class="fa-solid fa-plane"></i></div>
+      <div class="nav-logo-text">
+        <span>Turistik Travel</span>
+        <span>Viajes Auténticos</span>
+      </div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('catalog');window.scrollTo({top:0,behavior:'smooth'});return false;">Inicio</a></li>
+    <li><button onclick="scrollToFilter('paquetes')">Paquetes</button></li>
+    <li><button onclick="scrollToFilter('hotel-vuelo')">Hotel + Vuelo</button></li>
+    <li><button onclick="scrollToFilter('nacional')">Nacionales</button></li>
+    <li><button onclick="scrollToFilter('internacional')">Internacionales</button></li>
+    <li>
+      <a href="https://wa.me/5216146040700?text=Hola,%20quiero%20cotizar%20un%20viaje" target="_blank" rel="noopener" class="nav-cta">¡Cotiza tu viaje! <i class="fa-solid fa-paper-plane"></i></a>
+    </li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('catalog');closeMobile();window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-house"></i> &nbsp;Inicio</a>
+  <button onclick="scrollToFilter('paquetes');closeMobile()"><i class="fa-solid fa-suitcase-rolling"></i> &nbsp;Paquetes</button>
+  <button onclick="scrollToFilter('hotel-vuelo');closeMobile()"><i class="fa-solid fa-hotel"></i> &nbsp;Hotel + Vuelo</button>
+  <button onclick="scrollToFilter('nacional');closeMobile()"><i class="fa-solid fa-map-location-dot"></i> &nbsp;Nacionales</button>
+  <button onclick="scrollToFilter('internacional');closeMobile()"><i class="fa-solid fa-earth-americas"></i> &nbsp;Internacionales</button>
+  <a href="https://wa.me/5216146040700?text=Hola,%20quiero%20cotizar" target="_blank" rel="noopener" class="mob-cta"><i class="fa-brands fa-whatsapp"></i> &nbsp;Cotizar por WhatsApp</a>
+</div>
+
+<!-- ============================================================ -->
+<!-- =================== CATALOG PAGE ========================== -->
+<!-- ============================================================ -->
+<div id="page-catalog" class="page active">
+
+  <!-- ======= HERO SLIDER ======= -->
+  <div class="cat-hero" id="catHero">
+    <div class="cat-hero-slider" id="heroSlider">
+
+      <div class="slider-slide slide-cancun active" style="background-image:url('https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=1600&q=85')">
+        <div class="slide-label">Cancún, México</div>
+      </div>
+      <div class="slider-slide slide-mazatlan" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=85')">
+        <div class="slide-label">Mazatlán, Sinaloa</div>
+      </div>
+      <div class="slider-slide slide-vallarta" style="background-image:url('https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?w=1600&q=85')">
+        <div class="slide-label">Puerto Vallarta, Jalisco</div>
+      </div>
+      <div class="slider-slide slide-guadalajara" style="background-image:url('https://images.unsplash.com/photo-1585464231875-d9ef1f5ad396?w=1600&q=85')">
+        <div class="slide-label">Guadalajara, México</div>
+      </div>
+      <div class="slider-slide slide-europa" style="background-image:url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1600&q=85')">
+        <div class="slide-label">Europa</div>
+      </div>
+      <div class="slider-slide slide-brasil" style="background-image:url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1600&q=85')">
+        <div class="slide-label">Brasil</div>
+      </div>
+      <div class="slider-slide slide-colombia" style="background-image:url('http://arqfra-ai.com/wp-content/uploads/2026/06/44125.jpg')">
+        <div class="slide-label">Colombia</div>
+      </div>
+      <div class="slider-slide slide-japon" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=85')">
+        <div class="slide-label">Japón</div>
+      </div>
+
+    </div>
+    <button class="slider-arrow slider-arrow-prev" onclick="sliderNav(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-arrow slider-arrow-next" onclick="sliderNav(1)" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="slider-dots" id="sliderDots"></div>
+    <div class="cat-hero-particles" id="particles"></div>
+    <div class="cat-hero-content">
+      <div class="cat-hero-badge">
+        <div class="cat-hero-badge-dot"></div>
+        <span>50+ Destinos disponibles · Chihuahua, México</span>
+      </div>
+      <h1>Nuestros <em>Paquetes</em><br>de Viaje</h1>
+      <p>Elige tu próxima aventura. Cada paquete incluye vuelos, hotel, traslados y asesoría personalizada. Tú solo disfruta.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="scrollToFilter('paquetes')"><i class="fa-solid fa-suitcase-rolling"></i> Ver todos los paquetes</button>
+        <a href="https://wa.me/5216146040700?text=Hola,%20quiero%20una%20cotización%20personalizada" target="_blank" rel="noopener" class="btn btn-ghost-dark"><i class="fa-brands fa-whatsapp"></i> Cotización personalizada</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= FILTER BAR ======= -->
+  <div class="filter-bar" id="filter-bar">
+    <div class="filter-bar-inner">
+      <!-- Flecha izquierda -->
+      <button class="filter-arrow-btn left" id="filterArrowLeft" onclick="scrollFilter(-1)" aria-label="Anterior">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="filter-track-wrap" id="filterTrack">
+        <div class="filter-inner" id="filterInner">
+
+          <button class="filter-btn active" data-filter="paquetes" onclick="filterPackages('paquetes',this)">
+            <div class="fi-icon"><i class="fa-solid fa-suitcase-rolling"></i></div>
+            <span class="fi-label">Paquetes</span>
+          </button>
+
+          <button class="filter-btn" data-filter="hotel-vuelo" onclick="filterPackages('hotel-vuelo',this)">
+            <div class="fi-icon"><i class="fa-solid fa-hotel"></i></div>
+            <span class="fi-label">Hotel + Vuelo</span>
+          </button>
+
+          <button class="filter-btn" data-filter="tours" onclick="filterPackages('tours',this)">
+            <div class="fi-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <span class="fi-label">Tours</span>
+          </button>
+
+          <button class="filter-btn" data-filter="vuelos" onclick="filterPackages('vuelos',this)">
+            <div class="fi-icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <span class="fi-label">Vuelos</span>
+          </button>
+
+          <button class="filter-btn" data-filter="nacional" onclick="filterPackages('nacional',this)">
+            <div class="fi-icon"><i class="fa-solid fa-map-pin"></i></div>
+            <span class="fi-label">Nacionales</span>
+          </button>
+
+          <button class="filter-btn" data-filter="internacional" onclick="filterPackages('internacional',this)">
+            <div class="fi-icon"><i class="fa-solid fa-earth-americas"></i></div>
+            <span class="fi-label">Internacionales</span>
+          </button>
+
+          <button class="filter-btn" data-filter="playas" onclick="filterPackages('playas',this)">
+            <div class="fi-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+            <span class="fi-label">Playas</span>
+          </button>
+
+          <button class="filter-btn" data-filter="aventura" onclick="filterPackages('aventura',this)">
+            <div class="fi-icon"><i class="fa-solid fa-person-hiking"></i></div>
+            <span class="fi-label">Aventura</span>
+          </button>
+
+          <button class="filter-btn" data-filter="lujo" onclick="filterPackages('lujo',this)">
+            <div class="fi-icon"><i class="fa-solid fa-gem"></i></div>
+            <span class="fi-label">Lujo</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Flecha derecha -->
+      <button class="filter-arrow-btn right" id="filterArrowRight" onclick="scrollFilter(1)" aria-label="Siguiente">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Packages grid -->
+  <div class="packages-section">
+    <div class="packages-grid" id="packages-grid"></div>
+  </div>
+
+  <!-- ======= CONTACT FORM SECTION ======= -->
+  <div class="contact-section" id="contacto">
+    <div class="contact-container">
+      <div class="contact-info">
+        <span class="eyebrow">Contáctanos</span>
+        <h2>¿Listo para <em>viajar?</em><br>Hablemos</h2>
+        <p>Completa el formulario y uno de nuestros asesores se pondrá en contacto contigo para resolver todas tus dudas y armar el viaje perfecto.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span>+52 614 604 0700</span>
+          </div>
+          <div class="contact-detail">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>viajes@turistiktravel.com</span>
+          </div>
+          <div class="contact-detail">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Av. Universidad 123, Chihuahua, México</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" name="telefono" placeholder="+52 614 123 4567" required>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea name="mensaje" placeholder="Cuéntanos qué viaje te interesa, destino, fechas aproximadas y número de personas..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- =================== DETAIL PAGE =========================== -->
+<!-- ============================================================ -->
+<div id="page-detail" class="page">
+  <div class="detail-hero" id="detail-hero">
+    <div class="detail-hero-bg" id="detail-hero-bg"></div>
+    <div class="detail-hero-content">
+      <div class="detail-breadcrumb" onclick="showPage('catalog');window.scrollTo({top:0,behavior:'smooth'})">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver a paquetes
+      </div>
+      <div class="detail-badges" id="detail-badges"></div>
+      <h1 id="detail-title">Título del paquete</h1>
+      <div class="detail-hero-meta" id="detail-meta"></div>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-main">
+      <div class="gallery-grid" id="detail-gallery"></div>
+      <div class="detail-section fade-up" id="detail-description"></div>
+      <div class="detail-section fade-up fade-up-d1" id="detail-itinerary"></div>
+      <div class="inc-exc-grid fade-up fade-up-d2" id="detail-incs"></div>
+    </div>
+    <div class="detail-sidebar">
+      <div class="sidebar-card" id="detail-sidebar"></div>
+    </div>
+  </div>
+
+  <div class="related-section" id="related-section">
+    <span class="eyebrow">También te puede interesar</span>
+    <h2 class="section-title">Más <em>destinos</em> para explorar</h2>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+</div>
+
+<!-- ======== LIGHTBOX ======== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(null)">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lbNav(-1);event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="lbNav(1);event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<!-- WA Float -->
+<div class="wa-float">
+  <div class="wa-label">Cotiza tu viaje ahora</div>
+  <a href="https://wa.me/5216146040700?text=Hola,%20quiero%20información%20sobre%20paquetes%20de%20viaje" target="_blank" rel="noopener" class="wa-btn">
+    <i class="fa-brands fa-whatsapp" style="font-size:1.5rem;color:white;"></i>
+  </a>
+</div>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-chevron-up" style="color:white;font-size:.85rem;"></i>
+</button>
+
+<script>
+/* ============================================================
+   FILTER BAR ARROWS — scroll por pasos
+   ============================================================ */
+function scrollFilter(dir) {
+  const track = document.getElementById('filterTrack');
+  const step = 200;
+  track.scrollLeft += dir * step;
+  setTimeout(updateFilterArrows, 100);
+}
+
+function updateFilterArrows() {
+  const track = document.getElementById('filterTrack');
+  const leftBtn = document.getElementById('filterArrowLeft');
+  const rightBtn = document.getElementById('filterArrowRight');
+  if (!track || !leftBtn || !rightBtn) return;
+
+  const atStart = track.scrollLeft <= 4;
+  const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+
+  leftBtn.classList.toggle('hidden-arrow', atStart);
+  rightBtn.classList.toggle('hidden-arrow', atEnd);
+}
+
+// Inicializar flechas al cargar y al hacer scroll en el track
+window.addEventListener('load', function() {
+  const track = document.getElementById('filterTrack');
+  if (track) {
+    track.addEventListener('scroll', updateFilterArrows);
+    updateFilterArrows();
+  }
+});
+
+/* ============================================================
+   HERO SLIDER — 8 slides
+   ============================================================ */
+const SLIDES_TOTAL = 8;
+let sliderCurrent = 0;
+let sliderTimer = null;
+
+const dotsContainer = document.getElementById('sliderDots');
+for (let i = 0; i < SLIDES_TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => { sliderGoTo(i); resetTimer(); };
+  dotsContainer.appendChild(d);
+}
+
+function sliderGoTo(idx) {
+  const slides = document.querySelectorAll('.slider-slide');
+  const dots = document.querySelectorAll('.slider-dot');
+  slides[sliderCurrent].classList.remove('active');
+  dots[sliderCurrent].classList.remove('active');
+  sliderCurrent = (idx + SLIDES_TOTAL) % SLIDES_TOTAL;
+  slides[sliderCurrent].classList.add('active');
+  dots[sliderCurrent].classList.add('active');
+}
+function sliderNav(dir) {
+  sliderGoTo(sliderCurrent + dir);
+  resetTimer();
+}
+function resetTimer() {
+  clearInterval(sliderTimer);
+  sliderTimer = setInterval(() => sliderGoTo(sliderCurrent + 1), 5000);
+}
+sliderTimer = setInterval(() => sliderGoTo(sliderCurrent + 1), 5000);
+
+/* ============================================================
+   DATA — 12 packages
+   ============================================================ */
+const packages = [
+  {
+    id:1,name:"Paraíso Caribeño: Cancún",subtitle:"El Caribe Mexicano en todo su esplendor",
+    location:"Cancún, Quintana Roo, México",country:"México 🇲🇽",
+    categories:["paquetes","hotel-vuelo","nacional","playas","lujo"],
+    badge:"popular",badgeLabel:"Más popular",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$12,999",oldPrice:"$15,500",currency:"MXN",
+    rating:4.8,reviews:124,flag:"🏖",
+    heroImg:"https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=900&q=85","https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80","https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80"],
+    includes:["✈ Vuelo redondo desde Chihuahua","🏨 Hotel 5★ Todo Incluido","🚌 Traslados aeropuerto-hotel","🎡 Tour Xcaret con entradas","🏝 Excursión a Isla Mujeres","🤿 Clase de snorkel en arrecife"],
+    excludes:["Seguro de viaje (opcional)","Gastos personales","Propinas no incluidas"],
+    features:["Hotel 5★","Todo Incluido","2 Tours","Vuelo incluido"],
+    description:"Vive la experiencia más completa del Caribe Mexicano. Cancún es sinónimo de playas de arena blanca, aguas turquesa y una vida nocturna vibrante.",
+    longDesc:"Desde el momento en que llegas a tu resort de 5 estrellas, cada detalle está pensado para que tu única preocupación sea disfrutar. Gastronomía internacional, actividades acuáticas ilimitadas y emocionantes tours que te llevarán a conocer lo mejor de la Riviera Maya.",
+    itinerary:[{day:1,title:"Llegada y Check-in",desc:"Llegada al aeropuerto de Cancún, traslado al hotel. Tarde libre para explorar el resort y la zona hotelera.",tags:["Traslado","Check-in","Playa"]},{day:2,title:"Parque Xcaret",desc:"Día completo en el parque ecológico Xcaret con espectáculo nocturno incluido. Nado en ríos subterráneos.",tags:["Tour incluido","Xcaret","Naturaleza"]},{day:3,title:"Día de Playa",desc:"Disfruta libremente de las playas de arena blanca, deportes acuáticos y todas las amenidades del resort.",tags:["Playa","Deportes acuáticos","Libre"]},{day:4,title:"Isla Mujeres",desc:"Excursión en catamarán a la hermosa Isla Mujeres. Snorkel en el arrecife de coral y almuerzo a bordo.",tags:["Isla Mujeres","Snorkel","Catamarán"]},{day:5,title:"Regreso a casa",desc:"Desayuno en el hotel. Traslado al aeropuerto. Vuelo de regreso a Chihuahua.",tags:["Check-out","Vuelo"]}],
+    minPersons:"2 personas",hotelStars:"5★",mealPlan:"Todo incluido"
+  },
+  {
+    id:2,name:"Japón Tradicional y Moderno",subtitle:"Cultura milenaria en el país del sol naciente",
+    location:"Tokio · Kioto · Osaka",country:"Japón 🇯🇵",
+    categories:["paquetes","internacional","cultural","aventura"],
+    badge:"new",badgeLabel:"Nuevo",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$28,999",oldPrice:null,currency:"MXN",
+    rating:4.9,reviews:87,flag:"🌸",
+    heroImg:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=900&q=85","https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80","https://images.unsplash.com/photo-1492571350019-22de08371fd3?w=600&q=80","https://images.unsplash.com/photo-1480796927426-f609979314bd?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Hoteles 4★ céntricos","🚅 JR Pass 3 días","🍣 Tour de sushi en Tokio","🍵 Ceremonia del té en Kioto","👘 Experiencia kimono"],
+    excludes:["Comidas no especificadas","Gastos personales","Seguro de viaje"],
+    features:["JR Pass 3d","Guía español","Hoteles 4★","5 experiencias"],
+    description:"Japón es uno de los destinos más fascinantes del planeta. Un país donde lo ancestral y lo ultramoderno conviven en perfecta armonía.",
+    longDesc:"Nuestro circuito por Japón está diseñado para que vivas la esencia del país sin perderte nada. Viajarás en shinkansen, te perderás entre los miles de torii rojos de Fushimi Inari y te deleitarás con la gastronomía más variada del mundo.",
+    itinerary:[{day:1,title:"Llegada a Tokio",desc:"Llegada al aeropuerto de Narita. Traslado al hotel en Shinjuku.",tags:["Llegada","Tokio","Shinjuku"]},{day:2,title:"Tokio Moderno",desc:"Shibuya crossing, Harajuku, Akihabara y Tokyo Skytree. Tour de sushi en Tsukiji.",tags:["Shibuya","Akihabara","Sushi"]},{day:3,title:"Tokio → Kioto",desc:"Viaje en shinkansen a Kioto. Tarde en Gion, el barrio de las geishas.",tags:["Shinkansen","Kioto","Gion"]},{day:4,title:"Kioto Imperial",desc:"Templo Kinkaku-ji, Fushimi Inari, ceremonia del té.",tags:["Kinkaku-ji","Fushimi Inari","Té"]},{day:5,title:"Regreso",desc:"Traslado al aeropuerto Kansai. Vuelo de regreso a México.",tags:["Vuelo","Regreso"]}],
+    minPersons:"2 personas",hotelStars:"4★",mealPlan:"Desayunos"
+  },
+  {
+    id:3,name:"Lujo en Los Cabos",subtitle:"Desierto y mar en perfecta armonía",
+    location:"Los Cabos, Baja California Sur",country:"México 🇲🇽",
+    categories:["paquetes","hotel-vuelo","nacional","playas","lujo"],
+    badge:"luxury",badgeLabel:"Lujo",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$15,799",oldPrice:null,currency:"MXN",
+    rating:4.7,reviews:98,flag:"🌵",
+    heroImg:"https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=85","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80","https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80","https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Resort 5★ Todo Incluido","🚌 Traslados","🛥 Paseo en yate al Arco","🧖 Tratamiento de spa","🐬 Avistamiento ballenas (temp)"],
+    excludes:["Gastos personales","Propinas adicionales","Seguro de viaje"],
+    features:["Resort 5★","Spa incluido","Yate al Arco","Todo incluido"],
+    description:"Los Cabos es el destino de lujo por excelencia en México. Donde el desierto se encuentra con el mar de Cortés.",
+    longDesc:"Tu resort de 5 estrellas es un santuario frente al océano con albercas de agua salada, spa de clase mundial y restaurantes gourmet. El punto culminante es el paseo en yate privado hasta El Arco.",
+    itinerary:[{day:1,title:"Llegada y relax",desc:"Llegada a Los Cabos. Check-in en el resort. Tarde de piscina.",tags:["Llegada","Resort","Cena"]},{day:2,title:"Paseo en Yate",desc:"Mañana en yate privado hasta El Arco. Snorkel en la Playa del Amor. Tarde en el spa.",tags:["Yate","El Arco","Spa"]},{day:3,title:"Aventura en el Mar",desc:"Clase de surf en Playa Médano. Tarde libre. Cena especial de mariscos.",tags:["Surf","Playa","Mariscos"]},{day:4,title:"San José del Cabo",desc:"Tour por el pueblo mágico de San José del Cabo. Galería de arte, centro histórico.",tags:["San José","Arte","Pueblo"]},{day:5,title:"Regreso",desc:"Último desayuno en el resort. Check-out. Traslado. Vuelo de regreso.",tags:["Check-out","Vuelo"]}],
+    minPersons:"2 personas",hotelStars:"5★",mealPlan:"Todo incluido"
+  },
+  {
+    id:4,name:"Aventura en Tailandia",subtitle:"Templos, elefantes y playas exóticas",
+    location:"Bangkok · Chiang Mai · Phuket",country:"Tailandia 🇹🇭",
+    categories:["paquetes","internacional","playas","aventura"],
+    badge:"sale",badgeLabel:"-15%",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$21,499",oldPrice:"$25,200",currency:"MXN",
+    rating:4.8,reviews:76,flag:"🐘",
+    heroImg:"https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=900&q=85","https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80","https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Hoteles 4★","🐘 Tour de elefantes éticos","🛺 Tuk-tuk por Bangkok","🍜 Clase de cocina thai","🛕 Tour de templos"],
+    excludes:["Comidas no especificadas","Seguro de viaje","Gastos personales"],
+    features:["4 Tours","Hoteles 4★","Desayunos","Vuelo incluido"],
+    description:"Tailandia es un país de contrastes fascinantes. La frenética energía de Bangkok y las playas de ensueño.",
+    longDesc:"Bangkok te recibe con sus templos dorados, mercados flotantes y la caótica belleza de sus calles. En Chiang Mai conocerás elefantes en un santuario ético.",
+    itinerary:[{day:1,title:"Bangkok. Gran Palacio",desc:"Llegada a Bangkok. Tour del Gran Palacio Real y Templo Wat Pho.",tags:["Bangkok","Gran Palacio","Wat Pho"]},{day:2,title:"Bangkok. Mercados",desc:"Mercado flotante de Damnoen Saduak. Tour en tuk-tuk. Chinatown nocturno.",tags:["Mercado flotante","Tuk-tuk","Chinatown"]},{day:3,title:"Bangkok → Chiang Mai",desc:"Vuelo a Chiang Mai. Tarde explorando el casco histórico y sus 300 templos.",tags:["Vuelo","Chiang Mai","Templos"]},{day:4,title:"Santuario de Elefantes",desc:"Visita a un santuario ético. Alimenta, baña y convive con estos majestuosos animales.",tags:["Elefantes","Santuario","Naturaleza"]},{day:5,title:"Regreso",desc:"Traslado al aeropuerto. Vuelo de regreso a México.",tags:["Vuelo","Regreso"]}],
+    minPersons:"2 personas",hotelStars:"4★",mealPlan:"Desayunos"
+  },
+  {
+    id:5,name:"CDMX Cultural",subtitle:"La capital más vibrante de América Latina",
+    location:"Ciudad de México, México",country:"México 🇲🇽",
+    categories:["paquetes","hotel-vuelo","nacional","cultural","tours"],
+    badge:null,badgeLabel:null,
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$8,999",oldPrice:null,currency:"MXN",
+    rating:4.6,reviews:203,flag:"🏛",
+    heroImg:"https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?w=900&q=85","https://images.unsplash.com/photo-1594736797933-d0401a9c56ba?w=600&q=80","https://images.unsplash.com/photo-1512813498716-3e640fed3f39?w=600&q=80","https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Hotel céntrico 4★","🚌 Transporte turístico","🍽 Tour gastronómico","🏛 Museos incluidos","🌮 Mercado de San Juan"],
+    excludes:["Comidas no especificadas","Gastos personales","Seguro de viaje"],
+    features:["Hotel 4★ céntrico","Tour gastro","Museos incluidos","Vuelo incluido"],
+    description:"Ciudad de México es una de las metrópolis más apasionantes del mundo, con historia, arte y una gastronomía mundialmente reconocida.",
+    longDesc:"Este paquete en la CDMX está diseñado para sumergirte en lo mejor de la capital: desde la imponente Plaza Zócalo hasta los barrios bohemios de Coyoacán y Roma-Condesa.",
+    itinerary:[{day:1,title:"Llegada al Centro Histórico",desc:"Llegada, check-in. Paseo por el Zócalo, Catedral y Palacio Nacional.",tags:["Zócalo","Centro","Cena"]},{day:2,title:"Cultura y Arte",desc:"Museo Bellas Artes, Casa Azul de Frida Kahlo. Tour gastronómico por el Mercado de San Juan.",tags:["Bellas Artes","Frida Kahlo","Gastronomía"]},{day:3,title:"Teotihuacán",desc:"Excursión a las pirámides de Teotihuacán. Pirámide del Sol, la Luna y Calzada de los Muertos.",tags:["Teotihuacán","Pirámides"]},{day:4,title:"Roma y Condesa",desc:"Tour por los barrios de Roma y Condesa. Bosque de Chapultepec.",tags:["Roma","Condesa","Chapultepec"]},{day:5,title:"Regreso",desc:"Mañana libre. Traslado al aeropuerto. Vuelo de regreso.",tags:["Libre","Vuelo"]}],
+    minPersons:"1 persona",hotelStars:"4★",mealPlan:"Solo desayunos"
+  },
+  {
+    id:6,name:"Europa Clásica",subtitle:"París, Roma, Barcelona en 5 días",
+    location:"Francia · Italia · España",country:"Europa 🇪🇺",
+    categories:["paquetes","internacional","cultural","circuitos","grupal"],
+    badge:"group",badgeLabel:"Grupal",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$32,999",oldPrice:null,currency:"MXN",
+    rating:4.9,reviews:55,flag:"🗼",
+    heroImg:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900&q=85","https://images.unsplash.com/photo-1552832230190-c7dd719b2e2b?w=600&q=80","https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=600&q=80","https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Hoteles 3★ y 4★ céntricos","🚌 Bus privado","🗼 Torre Eiffel","🏛 Vaticano + Coliseo","🇫🇷 Guía acompañante"],
+    excludes:["Comidas no especificadas","Seguro de viaje","Gastos personales"],
+    features:["Guía español","Bus privado","Vuelo incluido"],
+    description:"El clásico circuito europeo que todo viajero sueña con hacer. Tres países y un sinfín de monumentos que han marcado la historia.",
+    longDesc:"En 5 días recorrerás lo mejor de tres de los países más visitados del mundo. París, Roma y Barcelona te esperan con sus monumentos más emblemáticos.",
+    itinerary:[{day:1,title:"Vuelo a París",desc:"Salida desde Chihuahua. Llegada a París. Hotel en el centro. Torre Eiffel nocturna.",tags:["Vuelo","París","Torre Eiffel"]},{day:2,title:"París. El Louvre",desc:"Museo del Louvre. Campos Elíseos, Arco del Triunfo. Vuelo a Roma.",tags:["Louvre","Campos Elíseos"]},{day:3,title:"Roma. El Vaticano",desc:"Museos Vaticanos, Capilla Sixtina. Coliseo, Foro Romano y Fontana di Trevi.",tags:["Vaticano","Coliseo","Trevi"]},{day:4,title:"Roma → Barcelona",desc:"Vuelo a Barcelona. Las Ramblas, Barrio Gótico. Cena de despedida.",tags:["Barcelona","Ramblas","Despedida"]},{day:5,title:"Vuelo de regreso",desc:"Traslado al aeropuerto de Barcelona. Vuelo de regreso a México.",tags:["Vuelo","Regreso"]}],
+    minPersons:"Mín 10 personas",hotelStars:"3★ y 4★",mealPlan:"Desayunos"
+  },
+  {
+    id:7,name:"Dubai Lujo y Modernidad",subtitle:"El futuro ya llegó al desierto árabe",
+    location:"Dubai, Emiratos Árabes Unidos",country:"Dubai 🇦🇪",
+    categories:["paquetes","hotel-vuelo","internacional","lujo","cultural"],
+    badge:"luxury",badgeLabel:"Premium",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$38,000",oldPrice:null,currency:"MXN",
+    rating:4.8,reviews:42,flag:"🏙",
+    heroImg:"https://images.unsplash.com/photo-1518684079-3c830dcef090?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1518684079-3c830dcef090?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1518684079-3c830dcef090?w=900&q=85","https://images.unsplash.com/photo-1547895749-888a539aa4eb?w=600&q=80","https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=600&q=80","https://images.unsplash.com/photo-1555336601-37e98d8a6c6e?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Hotel 5★ en Downtown","🚌 Traslados privados","🗼 Burj Khalifa (piso 124)","🏜 Safari en el desierto","🛍 Mall of Emirates"],
+    excludes:["Visas (se gestionan)","Comidas no especificadas","Seguro de viaje"],
+    features:["Hotel 5★","Burj Khalifa","Safari desierto"],
+    description:"Dubai es el epítome del lujo moderno. Una ciudad que se levantó del desierto para convertirse en una de las más impresionantes del siglo XXI.",
+    longDesc:"Desde las alturas vertiginosas del Burj Khalifa hasta la quietud mística del desierto arábigo, Dubai te sorprenderá en cada momento.",
+    itinerary:[{day:1,title:"Llegada a Dubai",desc:"Llegada al aeropuerto. Traslado al hotel 5★ en Downtown. Bienvenida.",tags:["Llegada","Downtown","Hotel"]},{day:2,title:"Burj Khalifa",desc:"Visita al edificio más alto del mundo. Dubai Fountain show. Dubai Mall.",tags:["Burj Khalifa","Dubai Mall","Fountain"]},{day:3,title:"Safari en el Desierto",desc:"Safari en las dunas. Sandboarding, paseo en camello, cena bajo las estrellas.",tags:["Safari","Desierto","Camello"]},{day:4,title:"Palm Jumeirah",desc:"Palm Jumeirah y el Atlantis Hotel. Playa JBR. Puesta de sol en el mar.",tags:["Palm","Atlantis","JBR"]},{day:5,title:"Regreso",desc:"Check-out. Traslado al aeropuerto. Vuelo de regreso a México.",tags:["Check-out","Vuelo"]}],
+    minPersons:"2 personas",hotelStars:"5★",mealPlan:"Desayunos"
+  },
+  {
+    id:8,name:"Riviera Maya Todo Incluido",subtitle:"La joya del Caribe Mexicano",
+    location:"Playa del Carmen · Tulum",country:"México 🇲🇽",
+    categories:["paquetes","hotel-vuelo","nacional","playas","lujo","tours"],
+    badge:null,badgeLabel:null,
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$14,500",oldPrice:"$17,000",currency:"MXN",
+    rating:4.7,reviews:89,flag:"🌊",
+    heroImg:"https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=900&q=85","https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=600&q=80","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80","https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Resort 5★ Todo Incluido","🚌 Traslados","🌀 Cenote Ik Kil","🌿 Chichén Itzá","🤿 Snorkel en cenotes"],
+    excludes:["Seguro de viaje","Gastos personales"],
+    features:["Resort 5★","Todo Incluido","2 Tours"],
+    description:"La Riviera Maya ofrece playas perfectas, cenotes mágicos y ruinas mayas de clase mundial.",
+    longDesc:"Este paquete de 5 días te lleva a lo mejor de la Riviera Maya. Tu base será un espectacular resort todo incluido desde donde explorarás cenotes y visitarás Chichén Itzá.",
+    itinerary:[{day:1,title:"Llegada a Cancún",desc:"Llegada y traslado al resort. Check-in y primera tarde en la playa.",tags:["Llegada","Resort"]},{day:2,title:"Playa del Carmen",desc:"Día en la 5ta Avenida. Cenotes Río Secreto por la tarde.",tags:["5ta Avenida","Cenotes"]},{day:3,title:"Chichén Itzá",desc:"Tour a Chichén Itzá, Cenote Ik Kil y pueblo de Valladolid.",tags:["Chichén Itzá","Ik Kil"]},{day:4,title:"Tulum",desc:"Ruinas de Tulum al amanecer. Tarde en el resort.",tags:["Tulum","Playa"]},{day:5,title:"Vuelo de regreso",desc:"Check-out. Traslado al aeropuerto. Vuelo a Chihuahua.",tags:["Check-out","Vuelo"]}],
+    minPersons:"2 personas",hotelStars:"5★",mealPlan:"Todo incluido"
+  },
+  {
+    id:9,name:"Perú Mística: Machu Picchu",subtitle:"La ciudadela inca que cambia vidas",
+    location:"Lima · Cusco · Machu Picchu",country:"Perú 🇵🇪",
+    categories:["paquetes","internacional","aventura","cultural","circuitos"],
+    badge:"new",badgeLabel:"Nuevo",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$24,500",oldPrice:null,currency:"MXN",
+    rating:5.0,reviews:31,flag:"🏔",
+    heroImg:"https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=85","https://images.unsplash.com/photo-1565732033688-42c17c9ed2e1?w=600&q=80","https://images.unsplash.com/photo-1508796079212-a4b83cbf734d?w=600&q=80","https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"],
+    includes:["✈ Vuelos incluidos","🏨 Hoteles 4★","🚂 Tren a Aguas Calientes","🏛 Entrada Machu Picchu","🦙 Valle Sagrado"],
+    excludes:["Seguro de viaje","Gastos personales"],
+    features:["Machu Picchu","Vuelos incluidos"],
+    description:"Machu Picchu es una de las siete maravillas del mundo moderno y el sueño de todo viajero.",
+    longDesc:"Este circuito por Perú comienza en Lima, la ciudad gastronómica más importante de Latinoamérica. Luego volarás a Cusco para explorar el Valle Sagrado y llegar a Machu Picchu.",
+    itinerary:[{day:1,title:"Lima. Llegada",desc:"Llegada a Lima. Traslado al hotel. Tour gastronómico nocturno.",tags:["Lima","Gastronomía"]},{day:2,title:"Lima → Cusco",desc:"Vuelo a Cusco. Tarde de aclimatación. Plaza de Armas.",tags:["Cusco","Aclimatación"]},{day:3,title:"Valle Sagrado",desc:"Tour por el Valle Sagrado: Pisac y Ollantaytambo. Tren a Aguas Calientes.",tags:["Pisac","Ollantaytambo"]},{day:4,title:"Machu Picchu",desc:"Subida a Machu Picchu. Tour de la ciudadela con guía. Regreso a Cusco.",tags:["Machu Picchu","Inca"]},{day:5,title:"Regreso",desc:"Vuelo desde Cusco vía Lima a México.",tags:["Vuelo","Regreso"]}],
+    minPersons:"2 personas",hotelStars:"4★",mealPlan:"Desayunos"
+  },
+  {
+    id:10,name:"Graduación en Cancún",subtitle:"La celebración perfecta para tu generación",
+    location:"Cancún & Riviera Maya",country:"México 🇲🇽",
+    categories:["paquetes","hotel-vuelo","nacional","playas","grupal"],
+    badge:"group",badgeLabel:"Grupal",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$12,500",oldPrice:"$14,000",currency:"MXN",
+    rating:4.8,reviews:167,flag:"🎓",
+    heroImg:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=85","https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=600&q=80","https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80","https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80"],
+    includes:["✈ Vuelo redondo grupal","🏨 Hotel 4★ Todo Incluido","🚌 Traslados","🎉 Fiesta privada en playa","🛥 Tour en catamarán","📸 Sesión de fotos grupal"],
+    excludes:["Seguro de viaje","Gastos personales"],
+    features:["Todo incluido","Fiesta privada","Catamarán"],
+    description:"Tu graduación merece una celebración épica. El paquete para grupos de graduación más completo.",
+    longDesc:"Organizamos todo para que solo te preocupes por festejar. Desde la coordinación de los vuelos grupales hasta la fiesta privada en la playa.",
+    itinerary:[{day:1,title:"Llegada grupal",desc:"Vuelo grupal. Llegada coordinada. Fiesta de bienvenida en la playa.",tags:["Llegada","Bienvenida","Fiesta"]},{day:2,title:"Parque Acuático",desc:"Día completo en parque acuático. Toboganes, lazy river y zona de olas.",tags:["Parque acuático","Diversión"]},{day:3,title:"Tour en Catamarán",desc:"Tour en catamarán con DJ, snorkel y barra libre.",tags:["Catamarán","DJ","Snorkel"]},{day:4,title:"Día de playa",desc:"Mañana libre. Sesión de fotos grupal al atardecer. Brindis de celebración.",tags:["Fotos","Brindis","Graduación"]},{day:5,title:"Regreso",desc:"Check-out grupal. Traslado al aeropuerto. Vuelo de regreso.",tags:["Check-out","Vuelo grupal"]}],
+    minPersons:"Mín 15 personas",hotelStars:"4★",mealPlan:"Todo incluido"
+  },
+  {
+    id:11,name:"Bali: Isla de los Dioses",subtitle:"Templos, arrozales y playas de ensueño",
+    location:"Ubud · Seminyak, Bali",country:"Indonesia 🇮🇩",
+    categories:["paquetes","internacional","aventura","cultural","tours"],
+    badge:"new",badgeLabel:"Nuevo",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$27,000",oldPrice:null,currency:"MXN",
+    rating:4.9,reviews:28,flag:"🌺",
+    heroImg:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900&q=85","https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=600&q=80","https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80","https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80"],
+    includes:["✈ Vuelo redondo","🏨 Villas y hoteles 4★","🛵 Tour por arrozales","🕌 Templo Tanah Lot","💆 Masaje balinés","🏄 Clase de surf"],
+    excludes:["Visa on Arrival","Seguro de viaje","Gastos personales"],
+    features:["Villas 4★","Surf","Masaje"],
+    description:"Bali es mucho más que una isla: es un estado de ánimo. La isla de los dioses te recibe con su cultura hinduista vibrante.",
+    longDesc:"Nuestro circuito por Bali está diseñado para que vivas la isla en todas sus facetas. Comenzarás en Ubud, el corazón cultural, donde los arrozales son tus vecinos.",
+    itinerary:[{day:1,title:"Llegada a Bali",desc:"Llegada al aeropuerto. Traslado a Ubud. Primer contacto con la cultura balinesa.",tags:["Llegada","Ubud"]},{day:2,title:"Ubud Cultural",desc:"Palacio Real de Ubud, Monkey Forest. Clase de cocina balinesa.",tags:["Ubud","Monkey Forest","Cocina"]},{day:3,title:"Arrozales y Templos",desc:"Arrozales de Tegallalang. Templo Tanah Lot al atardecer.",tags:["Arrozales","Tanah Lot"]},{day:4,title:"Surf y Masaje",desc:"Clase de surf en Kuta. Masaje balinés de 90 min. Tarde libre.",tags:["Surf","Masaje","Kuta"]},{day:5,title:"Regreso",desc:"Check-out. Traslado al aeropuerto. Vuelo de regreso a México.",tags:["Vuelo","Regreso"]}],
+    minPersons:"2 personas",hotelStars:"4★ + Villa",mealPlan:"Desayunos"
+  },
+  {
+    id:12,name:"Grecia: Islas del Egeo",subtitle:"Santorini, Mykonos y Atenas",
+    location:"Atenas · Santorini · Mykonos",country:"Grecia 🇬🇷",
+    categories:["paquetes","hotel-vuelo","internacional","playas","lujo","cultural","circuitos"],
+    badge:"luxury",badgeLabel:"Lujo",
+    duration:"5 días / 4 noches",days:5,nights:4,
+    price:"$38,000",oldPrice:null,currency:"MXN",
+    rating:4.9,reviews:39,flag:"🏛",
+    heroImg:"https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1400&q=85",
+    cardImg:"https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80",
+    gallery:["https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=900&q=85","https://images.unsplash.com/photo-1555993539-1732b0258235?w=600&q=80","https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=600&q=80","https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80"],
+    includes:["✈ Vuelos internacionales","🚢 Ferry Atenas-Santorini-Mykonos","🏨 Hotel cueva en Santorini","🏛 La Acrópolis","🌅 Atardecer en Oia","🍷 Cata de vinos"],
+    excludes:["Seguro de viaje","Gastos personales"],
+    features:["Hotel cueva","Ferry islas","Atardecer Oia"],
+    description:"Grecia es el sueño eterno de todos los viajeros. Santorini con sus casas blancas y cúpulas azules, el atardecer más famoso del mundo.",
+    longDesc:"Comenzarás en Atenas, la cuna de la civilización occidental. Luego el ferry te llevará a Santorini, la isla más romántica del mundo.",
+    itinerary:[{day:1,title:"Llegada a Atenas",desc:"Llegada al aeropuerto. Traslado al hotel en Plaka. Visita a la Acrópolis.",tags:["Atenas","Plaka","Acrópolis"]},{day:2,title:"Atenas → Santorini",desc:"Ferry a Santorini. Llegada a Fira. Check-in en hotel cueva.",tags:["Ferry","Santorini","Hotel cueva"]},{day:3,title:"Santorini. Oia",desc:"Mañana en Oia. Atardecer más famoso del mundo. Cata de vinos.",tags:["Oia","Atardecer","Vinos"]},{day:4,title:"Santorini libre",desc:"Playa de Perissa. Tarde libre en Fira. Cena romántica.",tags:["Perissa","Cena romántica"]},{day:5,title:"Regreso",desc:"Ferry a Atenas. Vuelo de regreso a México.",tags:["Ferry","Vuelo"]}],
+    minPersons:"2 personas",hotelStars:"4★ y 5★",mealPlan:"Desayunos"
+  }
+];
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+let lbImages=[],lbIndex=0;
+function openLightbox(imgs,idx){lbImages=imgs;lbIndex=idx;document.getElementById('lightbox-img').src=imgs[idx];document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';}
+function closeLightbox(e){if(!e||e.target===document.getElementById('lightbox')){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}}
+function lbNav(dir){lbIndex=(lbIndex+dir+lbImages.length)%lbImages.length;document.getElementById('lightbox-img').src=lbImages[lbIndex];}
+document.addEventListener('keydown',e=>{if(!document.getElementById('lightbox').classList.contains('open'))return;if(e.key==='ArrowRight')lbNav(1);if(e.key==='ArrowLeft')lbNav(-1);if(e.key==='Escape')closeLightbox(null);});
+
+/* ============================================================
+   PAGE SYSTEM
+   ============================================================ */
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>setupFadeUps(),100);
+}
+
+/* ============================================================
+   RENDER CARDS
+   ============================================================ */
+function getBadgeClass(badge){
+  if(badge==='popular')return'badge-popular';
+  if(badge==='new')return'badge-new';
+  if(badge==='sale')return'badge-sale';
+  if(badge==='group')return'badge-group';
+  if(badge==='luxury')return'badge-luxury';
+  return'';
+}
+function renderStars(rating){return Array(Math.floor(rating)).fill('<div class="pkg-star"></div>').join('');}
+function renderCards(list){
+  const grid=document.getElementById('packages-grid');
+  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--muted);"><i class="fa-solid fa-plane" style="font-size:2.5rem;opacity:.3;display:block;margin-bottom:1rem;"></i><p>No hay paquetes disponibles en esta categoría por el momento.</p></div>';return;}
+  grid.innerHTML=list.map(pkg=>`
+    <div class="pkg-card fade-up" onclick="openDetail(${pkg.id})">
+      <div class="pkg-card-img">
+        <img src="${pkg.cardImg}" alt="${pkg.name}" loading="lazy">
+        <div class="pkg-card-img-overlay"></div>
+        ${pkg.badge?`<div class="pkg-badge ${getBadgeClass(pkg.badge)}">${pkg.badgeLabel}</div>`:''}
+        <div class="pkg-duration"><i class="fa-regular fa-calendar" style="margin-right:4px;"></i>${pkg.duration}</div>
+        <div class="pkg-country-flag">${pkg.flag}</div>
+      </div>
+      <div class="pkg-card-body">
+        <div class="pkg-category">${pkg.country}</div>
+        <div class="pkg-name">${pkg.name}</div>
+        <div class="pkg-location">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${pkg.location}
+        </div>
+        <div class="pkg-includes">${pkg.features.map(f=>`<span class="inc-tag">${f}</span>`).join('')}</div>
+        <div class="pkg-card-footer">
+          <div>
+            <div class="pkg-price-label">Desde</div>
+            <div class="pkg-price">${pkg.price} <span>${pkg.currency} / persona</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="display:flex;align-items:center;gap:3px;">
+              <div class="pkg-stars">${renderStars(pkg.rating)}</div>
+              <span class="pkg-rating">${pkg.rating}</span>
+            </div>
+            <div class="pkg-card-arrow">
+              <svg width="13" height="13" fill="none" stroke="var(--amber-dark)" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  setTimeout(()=>setupFadeUps(),80);
+}
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+function filterPackages(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const specialCats=['paquetes','hotel-vuelo','tours','vuelos'];
+  let filtered;
+  if(specialCats.includes(cat)){
+    filtered=packages.filter(p=>p.categories.includes(cat));
+    if(!filtered.length) filtered=packages;
+  } else {
+    filtered=cat==='todos'?packages:packages.filter(p=>p.categories.includes(cat));
+  }
+  renderCards(filtered);
+}
+
+function scrollToFilter(cat){
+  showPage('catalog');
+  setTimeout(()=>{
+    document.getElementById('filter-bar').scrollIntoView({behavior:'smooth',block:'start'});
+    const btn=document.querySelector(`[data-filter="${cat}"]`);
+    if(btn)filterPackages(cat,btn);
+  },150);
+}
+
+/* ============================================================
+   OPEN DETAIL
+   ============================================================ */
+function openDetail(id){
+  const pkg=packages.find(p=>p.id===id);
+  if(!pkg)return;
+  document.getElementById('detail-hero-bg').style.backgroundImage=`url('${pkg.heroImg}')`;
+  document.getElementById('detail-title').textContent=pkg.name;
+  document.getElementById('detail-badges').innerHTML=`
+    ${pkg.badge?`<div class="detail-badge-item ${getBadgeClass(pkg.badge)}">${pkg.badgeLabel}</div>`:''}
+    <div class="detail-badge-item" style="background:rgba(232,168,56,0.18);border:1px solid rgba(232,168,56,0.35);color:var(--amber);">${pkg.country}</div>
+    <div class="detail-badge-item" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;">${pkg.duration}</div>
+  `;
+  document.getElementById('detail-meta').innerHTML=`
+    <div class="detail-meta-item"><svg width="16" height="16" fill="none" stroke="#E8A838" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>${pkg.location}</strong></span></div>
+    <div class="detail-meta-item"><svg width="16" height="16" fill="none" stroke="#E8A838" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg><span><strong>${pkg.days} días</strong> / ${pkg.nights} noches</span></div>
+    <div class="detail-meta-item"><svg width="16" height="16" fill="none" stroke="#E8A838" stroke-width="2" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><span><strong>${pkg.rating}</strong> / 5 · ${pkg.reviews} reseñas</span></div>
+    <div class="detail-meta-item"><svg width="16" height="16" fill="none" stroke="#E8A838" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span><strong>${pkg.minPersons}</strong></span></div>
+  `;
+  const gi=pkg.gallery;
+  document.getElementById('detail-gallery').innerHTML=gi.map((img,i)=>`
+    <div class="gallery-item" onclick="openLightbox(${JSON.stringify(gi)},${i})">
+      <img src="${img}" alt="${pkg.name} ${i+1}" loading="lazy">
+      <div class="gallery-item-overlay"></div>
+      ${i===3?`<div class="gallery-more">+${gi.length-3} fotos</div>`:''}
+    </div>
+  `).join('');
+  document.getElementById('detail-description').innerHTML=`
+    <div class="detail-section-title">Descripción del viaje</div>
+    <p>${pkg.description}</p>
+    <p style="margin-top:1rem;">${pkg.longDesc}</p>
+  `;
+  document.getElementById('detail-itinerary').innerHTML=`
+    <div class="detail-section-title">Itinerario día a día</div>
+    <div class="itinerary-list">${pkg.itinerary.map(d=>`
+      <div class="itinerary-item">
+        <div class="itin-line"></div>
+        <div class="itin-day"><span>Día</span><strong>${d.day}</strong></div>
+        <div class="itin-content">
+          <div class="itin-title">${d.title}</div>
+          <div class="itin-desc">${d.desc}</div>
+          <div class="itin-tags">${d.tags.map(t=>`<span class="itin-tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>
+    `).join('')}</div>
+  `;
+  document.getElementById('detail-incs').innerHTML=`
+    <div class="inc-box">
+      <h4><span style="color:#1A7A4A">✓</span> El paquete incluye</h4>
+      <ul>${pkg.includes.map(i=>`<li><div class="inc-icon inc-yes">✓</div>${i}</li>`).join('')}</ul>
+    </div>
+    <div class="inc-box">
+      <h4><span style="color:#B83A2A">✕</span> No incluye</h4>
+      <ul>${pkg.excludes.map(e=>`<li><div class="inc-icon inc-no">✕</div>${e}</li>`).join('')}</ul>
+    </div>
+  `;
+  const waMsg=encodeURIComponent(`Hola! Me interesa el paquete "${pkg.name}" (${pkg.duration}) por ${pkg.price} ${pkg.currency}. ¿Pueden darme más información?`);
+  document.getElementById('detail-sidebar').innerHTML=`
+    <div class="sidebar-price-label">Precio por persona desde</div>
+    <div class="sidebar-price">${pkg.price} <span>${pkg.currency}</span></div>
+    ${pkg.oldPrice?`<div class="sidebar-old-price">Antes: ${pkg.oldPrice} ${pkg.currency}</div>`:'<div style="height:1rem"></div>'}
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-detail-list">
+      <div class="sdl-item"><span class="sdl-label"><i class="fa-regular fa-calendar"></i> Duración</span><span class="sdl-value">${pkg.duration}</span></div>
+      <div class="sdl-item"><span class="sdl-label"><i class="fa-solid fa-hotel"></i> Hotel</span><span class="sdl-value">${pkg.hotelStars}</span></div>
+      <div class="sdl-item"><span class="sdl-label"><i class="fa-solid fa-utensils"></i> Comidas</span><span class="sdl-value">${pkg.mealPlan}</span></div>
+      <div class="sdl-item"><span class="sdl-label"><i class="fa-solid fa-star"></i> Rating</span><span class="sdl-value">${pkg.rating}/5 (${pkg.reviews})</span></div>
+      <div class="sdl-item"><span class="sdl-label"><i class="fa-solid fa-people-group"></i> Mínimo</span><span class="sdl-value">${pkg.minPersons}</span></div>
+    </div>
+    <div class="sidebar-features">${pkg.features.map(f=>`<span class="sf-item">✓ ${f}</span>`).join('')}</div>
+    <div class="sidebar-divider"></div>
+    <a href="https://wa.me/5216146040700?text=${waMsg}" target="_blank" rel="noopener" class="btn-wa-sidebar">
+      <i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i> Cotizar por WhatsApp
+    </a>
+    <button onclick="window.open('https://wa.me/5216146040700?text=${waMsg}','_blank')" class="btn-quote">
+      <i class="fa-solid fa-plane-departure"></i> Reservar este paquete
+    </button>
+    <p class="sidebar-note">Cotización sin costo ni compromiso. Respondemos en menos de 24 hrs.</p>
+  `;
+  const related=packages.filter(p=>p.id!==id&&p.categories.some(c=>pkg.categories.includes(c))).slice(0,3);
+  document.getElementById('related-grid').innerHTML=related.map(r=>`
+    <div class="related-card" onclick="openDetail(${r.id});window.scrollTo({top:0,behavior:'smooth'})">
+      <div class="related-img"><img src="${r.cardImg}" alt="${r.name}" loading="lazy"></div>
+      <div class="related-body">
+        <div class="related-name">${r.name}</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:.3rem;">${r.duration}</div>
+        <div class="related-price">Desde ${r.price} ${r.currency}</div>
+      </div>
+    </div>
+  `).join('');
+  showPage('detail');
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+document.getElementById('contactForm')?.addEventListener('submit',function(e){
+  e.preventDefault();
+  const n=this.querySelector('[name="nombre"]').value.trim();
+  const em=this.querySelector('[name="email"]').value.trim();
+  const t=this.querySelector('[name="telefono"]').value.trim();
+  const m=this.querySelector('[name="mensaje"]').value.trim();
+  const msg=encodeURIComponent(`Hola, soy ${n}. Correo: ${em}, Tel: ${t}. Mensaje: ${m}`);
+  window.open(`https://wa.me/5216146040700?text=${msg}`,'_blank');
+  this.reset();
+  alert('Mensaje enviado. Te contactaremos por WhatsApp en breve.');
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function(){
+  const c=document.getElementById('particles');
+  if(!c)return;
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    const sz=(Math.random()*3+2)+'px';
+    p.style.width=p.style.height=sz;
+    p.style.animationDuration=(Math.random()*14+10)+'s';
+    p.style.animationDelay=-(Math.random()*18)+'s';
+    c.appendChild(p);
+  }
+})();
+
+const nav=document.getElementById('navbar');
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+  btt.classList.toggle('visible',window.scrollY>400);
+});
+
+const ham=document.getElementById('hamburger');
+const mob=document.getElementById('mobileNav');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+  document.body.style.overflow=mob.classList.contains('open')?'hidden':'';
+});
+function closeMobile(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';}
+mob.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',closeMobile));
+
+function setupFadeUps(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+// Inicializar flechas del filtro
+document.addEventListener('DOMContentLoaded', function() {
+  const track = document.getElementById('filterTrack');
+  if (track) {
+    track.addEventListener('scroll', updateFilterArrows);
+    // Pequeño delay para que el DOM esté completamente pintado
+    setTimeout(updateFilterArrows, 200);
+  }
+});
+
+// Initial render with "paquetes" filter active
+renderCards(packages.filter(p=>p.categories.includes('paquetes')));
+setTimeout(()=>{
+  document.querySelectorAll('.cat-hero .fade-up').forEach(el=>el.classList.add('visible'));
+  setupFadeUps();
+  updateFilterArrows();
+},100);
+</script>
+</body>
+</html>
